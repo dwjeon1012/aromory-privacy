@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aromory 개인정보처리방침 / Aromory Privacy Policy" />
+  <title>Aromory — 개인정보처리방침 / Privacy Policy</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — derived from AromoryPalette (aromory_palette.dart)
+       Light:  bg #F5F1EB, surface #FFFFFF, card #FAF7F2,
+               accent #D4A574, accentSoft #F5E6D3,
+               textPrimary #2C2520, textSecondary #6B5E54,
+               textTertiary #9C8E82, divider #E8E2DA
+       Dark:   bg #1A1614, surface #252120, card #2A2422,
+               accent #D4A574, accentSoft #3D3028,
+               textPrimary #F0EDE7, textSecondary #A89A8E,
+               textTertiary #7A6E64, divider #3A332E
+    ============================================================ */
+
+    :root {
+      --bg:              #F5F1EB;
+      --surface:         #FFFFFF;
+      --card:            #FAF7F2;
+      --accent:          #D4A574;
+      --accent-soft:     #F5E6D3;
+      --accent-dim:      #C4946A;
+      --text-primary:    #2C2520;
+      --text-secondary:  #6B5E54;
+      --text-tertiary:   #9C8E82;
+      --divider:         #E8E2DA;
+      --table-stripe:    #F0EDE7;
+      --shadow:          rgba(44, 37, 32, 0.08);
+      --radius-sm:       6px;
+      --radius-md:       10px;
+      --radius-lg:       16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:              #1A1614;
+        --surface:         #252120;
+        --card:            #2A2422;
+        --accent:          #D4A574;
+        --accent-soft:     #3D3028;
+        --accent-dim:      #B88A5A;
+        --text-primary:    #F0EDE7;
+        --text-secondary:  #A89A8E;
+        --text-tertiary:   #7A6E64;
+        --divider:         #3A332E;
+        --table-stripe:    #302A27;
+        --shadow:          rgba(0, 0, 0, 0.30);
+      }
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Pretendard',
+                   'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .page-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--divider);
+      box-shadow: 0 1px 8px var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      background-color: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--surface);
+    }
+
+    .brand-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      padding: 5px 10px;
+      border-radius: 4px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      line-height: 1;
+      min-height: 32px;
+      min-width: 48px;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--divider);
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      color: var(--surface);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       HERO BANNER
+    ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--divider);
+      padding: 40px 20px 36px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       MAIN CONTENT
+    ============================================================ */
+    main {
+      padding: 40px 0 60px;
+    }
+
+    /* ============================================================
+       METADATA CARD (effective date, developer)
+    ============================================================ */
+    .meta-card {
+      background-color: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 375px) {
+      .meta-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .meta-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .meta-value {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .meta-value a {
+      color: var(--accent-dim);
+      text-decoration: none;
+      border-bottom: 1px solid var(--divider);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .meta-value a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ============================================================
+       POLICY SECTIONS
+    ============================================================ */
+    .policy-section {
+      margin-bottom: 40px;
+    }
+
+    .policy-section + .policy-section {
+      padding-top: 40px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-number {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      line-height: 1.4;
+    }
+
+    .section-body {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .section-body p {
+      margin-bottom: 12px;
+    }
+
+    .section-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-body strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       SUBSECTION HEADING (within a section)
+    ============================================================ */
+    .subsection-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+      margin-top: 20px;
+      margin-bottom: 8px;
+    }
+
+    .subsection-title:first-child {
+      margin-top: 0;
+    }
+
+    /* ============================================================
+       HIGHLIGHT BOX (for important callouts)
+    ============================================================ */
+    .highlight-box {
+      background-color: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 12px 16px;
+      margin: 16px 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .highlight-box strong {
+      color: var(--text-primary);
+    }
+
+    /* ============================================================
+       TABLES
+    ============================================================ */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--divider);
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 400px;
+    }
+
+    thead th {
+      background-color: var(--accent-soft);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--divider);
+      white-space: nowrap;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--table-stripe);
+    }
+
+    tbody tr {
+      background-color: var(--surface);
+      transition: background-color 0.1s ease;
+    }
+
+    tbody tr:hover {
+      background-color: var(--accent-soft);
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody td:first-child {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       USER RIGHTS TABLE — two-column variant
+    ============================================================ */
+    .rights-table thead th:first-child {
+      width: 35%;
+    }
+
+    /* ============================================================
+       BULLET LISTS
+    ============================================================ */
+    .policy-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0;
+    }
+
+    .policy-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .policy-list li::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .policy-list li strong {
+      color: var(--text-primary);
+    }
+
+    /* ============================================================
+       CONTACT CARD
+    ============================================================ */
+    .contact-card {
+      background-color: var(--card);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-top: 12px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 0.9rem;
+    }
+
+    .contact-row + .contact-row {
+      border-top: 1px solid var(--divider);
+    }
+
+    .contact-key {
+      font-weight: 600;
+      color: var(--text-tertiary);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: 72px;
+      flex-shrink: 0;
+    }
+
+    .contact-val {
+      color: var(--text-secondary);
+    }
+
+    .contact-val a {
+      color: var(--accent-dim);
+      text-decoration: none;
+      border-bottom: 1px solid var(--divider);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .contact-val a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--divider);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .footer-text {
+      font-size: 0.8125rem;
+      color: var(--text-tertiary);
+      line-height: 1.6;
+    }
+
+    .footer-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ============================================================
+       LANGUAGE CONTENT VISIBILITY
+    ============================================================ */
+    .lang-content {
+      display: none;
+    }
+
+    .lang-content.active {
+      display: block;
+    }
+
+    /* ============================================================
+       SCROLL-TO-TOP BUTTON
+    ============================================================ */
+    .scroll-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      background-color: var(--accent);
+      color: var(--surface);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px var(--shadow);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+      background-color: var(--accent-dim);
+    }
+
+    .scroll-top svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ============================================================
+       RESPONSIVE REFINEMENTS
+    ============================================================ */
+    @media (max-width: 375px) {
+      .hero-title {
+        font-size: 1.375rem;
+      }
+      .section-title {
+        font-size: 1rem;
+      }
+      .header-inner {
+        padding: 14px 16px;
+      }
+    }
+
+    @media (min-width: 415px) {
+      .page-wrapper {
+        padding: 0 32px;
+      }
+      .hero {
+        padding: 48px 32px 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header>
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <!-- Perfume bottle silhouette -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 2h6v2.5l1.5 2H7.5L9 4.5V2zM10.5 0h3v2h-3V0zM7 7.5C7 6.67 7.67 6 8.5 6h7c.83 0 1.5.67 1.5 1.5v12c0 1.38-1.12 2.5-2.5 2.5h-5C8.12 22 7 20.88 7 19.5v-12z"/>
+          </svg>
+        </div>
+        <span class="brand-name">Aromory</span>
+      </div>
+
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button class="lang-btn" id="btn-ko" onclick="setLang('ko')" aria-pressed="true">한국어</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <div class="hero">
+    <div id="hero-ko" class="lang-content">
+      <p class="hero-eyebrow">법적 고지</p>
+      <h1 class="hero-title">개인정보처리방침</h1>
+      <p class="hero-subtitle">Aromory는 귀하의 개인정보를 소중히 여깁니다.<br>수집하는 정보와 그 이유를 명확히 안내합니다.</p>
+    </div>
+    <div id="hero-en" class="lang-content">
+      <p class="hero-eyebrow">Legal Notice</p>
+      <h1 class="hero-title">Privacy Policy</h1>
+      <p class="hero-subtitle">Aromory respects your privacy.<br>We are transparent about what we collect and why.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN
+  ============================================================ -->
+  <main>
+    <div class="page-wrapper">
+
+      <!-- ==========================
+           KOREAN CONTENT
+      ========================== -->
+      <div id="content-ko" class="lang-content">
+
+        <!-- Metadata card -->
+        <div class="meta-card" role="region" aria-label="방침 정보">
+          <div class="meta-item">
+            <span class="meta-label">시행일</span>
+            <span class="meta-value">2026년 2월 24일</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">앱 이름</span>
+            <span class="meta-value">Aromory</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">개발사</span>
+            <span class="meta-value">Aromory Studio</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">문의</span>
+            <span class="meta-value"><a href="mailto:aromorystudio@gmail.com">aromorystudio@gmail.com</a></span>
+          </div>
+        </div>
+
+        <!-- Section 1 -->
+        <section class="policy-section" aria-labelledby="ko-s1-title">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title" id="ko-s1-title">개요</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory("아로모리")는 개인 향수 다이어리 앱입니다. 오프라인 우선(offline-first) 설계로 구축되어, 사용자가 생성하는 대부분의 데이터는 인터넷 연결 없이도 사용자의 기기에만 저장됩니다.</p>
+            <p>본 개인정보처리방침은 Aromory 앱이 수집하거나 처리하는 개인정보의 항목, 수집 방법, 이용 목적, 보유 기간, 이용자의 권리 및 그 행사 방법에 대해 설명합니다.</p>
+            <div class="highlight-box">
+              <strong>핵심 원칙:</strong> Aromory는 최소한의 정보만 수집합니다. 계정 생성 없이도 향수 컬렉션 관리, 착용 기록, 다이어리 작성 등 모든 핵심 기능을 이용할 수 있습니다. Google 또는 Apple 계정을 연동하면 백업 및 구독 관리 기능이 추가됩니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="policy-section" aria-labelledby="ko-s2-title">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title" id="ko-s2-title">수집하는 개인정보</h2>
+          </div>
+          <div class="section-body">
+
+            <p class="subsection-title">필수 항목</p>
+            <p>없음. 계정 없이도 모든 핵심 기능을 이용할 수 있습니다.</p>
+
+            <p class="subsection-title">선택 항목 (로그인 및 기능 사용 시)</p>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>항목</th>
+                    <th>수집 시점</th>
+                    <th>저장 위치</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>이메일 주소, 이름</td>
+                    <td>Google/Apple 소셜 로그인 시</td>
+                    <td>Firebase Auth (클라우드)</td>
+                  </tr>
+                  <tr>
+                    <td>향수 컬렉션<br><small style="font-weight:400;color:var(--text-tertiary)">(이름, 브랜드, 농도, 색상, 향조계열, 시즌, 노트, 메모)</small></td>
+                    <td>사용자 직접 입력</td>
+                    <td>기기 내 (Hive 로컬 DB)</td>
+                  </tr>
+                  <tr>
+                    <td>착용 기록<br><small style="font-weight:400;color:var(--text-tertiary)">(날짜, 기분, 상황, 지속력, 평점, 코멘트)</small></td>
+                    <td>사용자 직접 입력</td>
+                    <td>기기 내 (Hive 로컬 DB)</td>
+                  </tr>
+                  <tr>
+                    <td>위치 정보 (GPS 좌표)</td>
+                    <td>날씨 자동 조회 시</td>
+                    <td><strong>메모리만 사용 — 저장하지 않음</strong></td>
+                  </tr>
+                  <tr>
+                    <td>날씨 데이터<br><small style="font-weight:400;color:var(--text-tertiary)">(기온, 습도, 풍속, 날씨상태)</small></td>
+                    <td>자동 수집 (3시간 주기)</td>
+                    <td>기기 내 캐시 (최대 3시간)</td>
+                  </tr>
+                  <tr>
+                    <td>기기 설정<br><small style="font-weight:400;color:var(--text-tertiary)">(테마, 언어, 알림 시간)</small></td>
+                    <td>사용자 설정 변경 시</td>
+                    <td>기기 내 (Hive 로컬 DB)</td>
+                  </tr>
+                  <tr>
+                    <td>구독 상태 및 기기 식별자</td>
+                    <td>앱 시작 및 구독 시</td>
+                    <td>RevenueCat 서버</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="subsection-title">자동 수집 정보에 대한 중요 안내</p>
+            <div class="highlight-box">
+              GPS 좌표는 OpenWeather API 호출을 위해 일시적으로 메모리에서만 사용됩니다. <strong>기기나 서버에 어떤 형태로도 저장되지 않으며</strong>, API 응답 수신 즉시 메모리에서 삭제됩니다. 저장되는 것은 처리된 날씨 데이터(기온, 습도 등)뿐입니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="policy-section" aria-labelledby="ko-s3-title">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title" id="ko-s3-title">개인정보의 수집 및 이용 목적</h2>
+          </div>
+          <div class="section-body">
+            <p>수집된 개인정보는 다음 목적으로만 이용됩니다.</p>
+            <ul class="policy-list">
+              <li><strong>향수 컬렉션 관리:</strong> 사용자가 소장한 향수 정보를 기기에 저장하고 관리합니다.</li>
+              <li><strong>착용 기록 및 다이어리:</strong> 향수 착용 이력을 날짜별로 기록하고 달력 형태로 조회합니다.</li>
+              <li><strong>날씨 기반 맥락 제공:</strong> 착용 당시의 날씨를 다이어리 맥락에 자동으로 기록합니다.</li>
+              <li><strong>온디바이스 추천 알고리즘:</strong> 착용 패턴, 날씨, 계절을 분석해 향수를 제안합니다. 이 분석은 기기 내에서만 수행되며 서버로 전송되지 않습니다.</li>
+              <li><strong>구독 관리 및 프리미엄 기능:</strong> 구독 상태를 확인하고 프리미엄 기능 이용 권한을 관리합니다.</li>
+              <li><strong>향수 데이터베이스 검색:</strong> 자체 검색 API를 통해 향수 이름, 브랜드를 검색합니다.</li>
+              <li><strong>사용자 인증:</strong> Google 또는 Apple 계정을 통한 선택적 로그인을 처리합니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="policy-section" aria-labelledby="ko-s4-title">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title" id="ko-s4-title">개인정보의 제3자 제공</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory는 원칙적으로 이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 아래의 경우에 한해 서비스 제공에 필요한 최소한의 정보를 제공합니다.</p>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>제공받는 자</th>
+                    <th>제공 항목</th>
+                    <th>이용 목적</th>
+                    <th>보유 기간</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Google LLC<br><small style="font-weight:400;color:var(--text-tertiary)">(Firebase Auth)</small></td>
+                    <td>이메일, 이름, OAuth 인증 토큰</td>
+                    <td>사용자 인증 및 계정 관리</td>
+                    <td>계정 삭제 시까지</td>
+                  </tr>
+                  <tr>
+                    <td>RevenueCat, Inc.</td>
+                    <td>Firebase UID, 기기 식별자, 구매 영수증</td>
+                    <td>구독 상태 관리 및 프리미엄 기능 제공</td>
+                    <td>RevenueCat 개인정보처리방침에 따름</td>
+                  </tr>
+                  <tr>
+                    <td>OpenWeather Ltd.</td>
+                    <td>GPS 좌표 (일시적, 저장 없음)</td>
+                    <td>현재 날씨 데이터 조회</td>
+                    <td>전송 즉시 폐기 (OpenWeather 서버에 저장 없음)</td>
+                  </tr>
+                  <tr>
+                    <td>Aromory Search API<br><small style="font-weight:400;color:var(--text-tertiary)">(자체 운영 서버)</small></td>
+                    <td>검색어 (향수 이름/브랜드)</td>
+                    <td>향수 데이터베이스 검색</td>
+                    <td>보관하지 않음 (쿼리 처리 후 즉시 폐기)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="policy-section" aria-labelledby="ko-s5-title">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title" id="ko-s5-title">개인정보의 보유 및 이용 기간</h2>
+          </div>
+          <div class="section-body">
+            <ul class="policy-list">
+              <li><strong>기기 내 데이터 (Hive 로컬 DB):</strong> 앱 삭제 또는 계정 탈퇴 시까지 기기에 보관됩니다.</li>
+              <li><strong>Firebase Auth 계정 정보:</strong> 계정 삭제 시 즉시 삭제됩니다.</li>
+              <li><strong>날씨 캐시:</strong> 최대 3시간. 3시간이 경과하면 자동으로 갱신(덮어쓰기)됩니다.</li>
+              <li><strong>위치 좌표:</strong> 메모리에서만 일시적으로 사용되며, API 응답 수신 즉시 삭제됩니다.</li>
+              <li><strong>RevenueCat 데이터:</strong> RevenueCat의 개인정보처리방침 및 데이터 보유 정책에 따릅니다.</li>
+              <li><strong>Aromory 검색 API 쿼리:</strong> 서버에 저장되지 않습니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="policy-section" aria-labelledby="ko-s6-title">
+          <div class="section-header">
+            <span class="section-number">06</span>
+            <h2 class="section-title" id="ko-s6-title">개인정보의 파기</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory는 개인정보의 보유 기간이 경과하거나 처리 목적이 달성된 경우 해당 정보를 지체 없이 파기합니다.</p>
+            <ul class="policy-list">
+              <li><strong>계정 삭제 시:</strong> 앱 내 '설정 &gt; 계정 삭제'를 통해 기기 내 모든 데이터가 즉시 삭제되며, Firebase Auth 계정도 삭제됩니다.</li>
+              <li><strong>앱 삭제 시:</strong> 기기 내 Hive 로컬 DB에 저장된 모든 향수 컬렉션, 착용 기록, 설정 데이터가 운영체제에 의해 자동 삭제됩니다.</li>
+              <li><strong>날씨 캐시:</strong> 3시간 후 자동으로 새 데이터로 갱신(덮어쓰기)됩니다.</li>
+              <li><strong>위치 좌표:</strong> API 응답 수신과 동시에 메모리에서 해제됩니다. 별도의 파기 절차가 필요하지 않습니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="policy-section" aria-labelledby="ko-s7-title">
+          <div class="section-header">
+            <span class="section-number">07</span>
+            <h2 class="section-title" id="ko-s7-title">이용자의 권리 및 행사 방법</h2>
+          </div>
+          <div class="section-body">
+            <p>이용자는 언제든지 아래의 권리를 행사할 수 있습니다.</p>
+            <div class="table-wrapper">
+              <table class="rights-table">
+                <thead>
+                  <tr>
+                    <th>권리</th>
+                    <th>행사 방법</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>개인정보 열람권</td>
+                    <td>설정 &gt; 데이터 내보내기 (JSON 형식으로 전체 데이터 다운로드)</td>
+                  </tr>
+                  <tr>
+                    <td>삭제권 (잊힐 권리)</td>
+                    <td>설정 &gt; 계정 삭제 (기기 내 데이터 및 Firebase 계정 즉시 삭제)</td>
+                  </tr>
+                  <tr>
+                    <td>처리 제한권</td>
+                    <td>설정 &gt; 사용 데이터 공유 끄기 (RevenueCat 비식별화 옵션)</td>
+                  </tr>
+                  <tr>
+                    <td>위치 동의 철회</td>
+                    <td>기기 설정 &gt; Aromory &gt; 위치 권한 해제 (날씨는 수동 선택으로 대체)</td>
+                  </tr>
+                  <tr>
+                    <td>알림 동의 철회</td>
+                    <td>설정 &gt; 알림 끄기, 또는 기기 설정 &gt; 알림 &gt; Aromory 비활성화</td>
+                  </tr>
+                  <tr>
+                    <td>구독 취소 및 환불</td>
+                    <td>설정 &gt; 구독 관리 (RevenueCat Customer Center를 통해 처리)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>위 방법으로 해결이 어려운 경우 <a href="mailto:aromorystudio@gmail.com">aromorystudio@gmail.com</a>으로 문의하시면 7영업일 이내에 처리해 드립니다.</p>
+          </div>
+        </section>
+
+        <!-- Section 8 -->
+        <section class="policy-section" aria-labelledby="ko-s8-title">
+          <div class="section-header">
+            <span class="section-number">08</span>
+            <h2 class="section-title" id="ko-s8-title">개인정보의 안전성 확보 조치</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory는 개인정보의 안전성 확보를 위해 다음과 같은 조치를 취하고 있습니다.</p>
+            <ul class="policy-list">
+              <li><strong>전송 암호화:</strong> 서버와의 모든 네트워크 통신은 HTTPS(TLS 1.2 이상)를 통해 암호화됩니다.</li>
+              <li><strong>로컬 데이터 보호:</strong> 기기 내 Hive 로컬 DB는 iOS의 Data Protection API 및 Android의 File-Based Encryption에 의해 운영체제 수준으로 암호화됩니다.</li>
+              <li><strong>비밀번호 미수집:</strong> Aromory는 비밀번호를 수집하거나 저장하지 않습니다. 인증은 Google/Apple OAuth를 통해서만 이루어집니다.</li>
+              <li><strong>위치 좌표 무저장:</strong> GPS 좌표는 날씨 API 호출 목적으로만 메모리에서 일시 사용되며, 기기나 서버에 절대 저장되지 않습니다.</li>
+              <li><strong>최소 권한 원칙:</strong> 앱은 기능 수행에 필요한 최소한의 기기 권한만 요청합니다.</li>
+              <li><strong>Firebase 보안:</strong> Firebase Authentication은 Google의 보안 인프라를 활용하며, 인증 토큰은 안전하게 관리됩니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 9 -->
+        <section class="policy-section" aria-labelledby="ko-s9-title">
+          <div class="section-header">
+            <span class="section-number">09</span>
+            <h2 class="section-title" id="ko-s9-title">아동의 개인정보 보호</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory는 만 14세 미만의 아동을 대상으로 하지 않습니다. Aromory는 만 14세 미만 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+            <p>만 14세 미만 아동의 개인정보가 수집된 사실을 인지한 경우, 해당 정보를 지체 없이 삭제하기 위한 조치를 취합니다. 이러한 상황이 발생한 경우 <a href="mailto:aromorystudio@gmail.com">aromorystudio@gmail.com</a>으로 즉시 알려주시기 바랍니다.</p>
+          </div>
+        </section>
+
+        <!-- Section 10 -->
+        <section class="policy-section" aria-labelledby="ko-s10-title">
+          <div class="section-header">
+            <span class="section-number">10</span>
+            <h2 class="section-title" id="ko-s10-title">개인정보의 국외 이전</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory는 서비스 제공을 위해 일부 개인정보를 국외의 사업자에게 전송합니다. 이전 현황은 아래와 같습니다.</p>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>이전받는 자</th>
+                    <th>이전 국가</th>
+                    <th>이전 항목</th>
+                    <th>이전 목적</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Google LLC<br><small style="font-weight:400;color:var(--text-tertiary)">(Firebase)</small></td>
+                    <td>미국</td>
+                    <td>이메일, Firebase UID, 인증 토큰</td>
+                    <td>사용자 인증</td>
+                  </tr>
+                  <tr>
+                    <td>RevenueCat, Inc.</td>
+                    <td>미국</td>
+                    <td>Firebase UID, 기기 식별자, 구매 영수증</td>
+                    <td>구독 관리</td>
+                  </tr>
+                  <tr>
+                    <td>OpenWeather Ltd.</td>
+                    <td>영국</td>
+                    <td>GPS 좌표 (일시적, 저장 없음)</td>
+                    <td>날씨 데이터 조회</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>각 사업자는 해당 국가의 개인정보 보호 법령 및 자체 개인정보처리방침에 따라 개인정보를 처리합니다.</p>
+          </div>
+        </section>
+
+        <!-- Section 11 -->
+        <section class="policy-section" aria-labelledby="ko-s11-title">
+          <div class="section-header">
+            <span class="section-number">11</span>
+            <h2 class="section-title" id="ko-s11-title">쿠키 및 추적 기술</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory는 iOS 및 Android용 네이티브 모바일 앱입니다.</p>
+            <ul class="policy-list">
+              <li>웹 쿠키를 사용하지 않습니다.</li>
+              <li>광고 네트워크 SDK를 포함하지 않습니다.</li>
+              <li>제3자 행동 추적 라이브러리를 포함하지 않습니다.</li>
+              <li>앱 분석(Analytics) 도구는 현재 통합되어 있지 않습니다.</li>
+            </ul>
+            <div class="highlight-box">
+              RevenueCat은 구독 상태 추적을 위해 익명의 기기 식별자를 사용합니다. 이는 구매 내역 및 구독 유효성 확인 목적으로만 사용되며, 광고 목적으로는 사용되지 않습니다.
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 12 -->
+        <section class="policy-section" aria-labelledby="ko-s12-title">
+          <div class="section-header">
+            <span class="section-number">12</span>
+            <h2 class="section-title" id="ko-s12-title">개인정보처리방침의 변경</h2>
+          </div>
+          <div class="section-body">
+            <p>본 개인정보처리방침은 관련 법령의 개정, 서비스 변경 등에 따라 업데이트될 수 있습니다. 방침이 변경되는 경우:</p>
+            <ul class="policy-list">
+              <li>이 페이지를 통해 변경 사항을 공지하며, 상단의 시행일을 업데이트합니다.</li>
+              <li>중요한 변경이 있는 경우 앱 내 알림 또는 이메일을 통해 사전에 안내드립니다.</li>
+              <li>변경된 방침은 공지 후 7일이 경과한 날부터 효력이 발생합니다.</li>
+              <li>중대한 변경의 경우 30일 전 사전 공지합니다.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 13 -->
+        <section class="policy-section" aria-labelledby="ko-s13-title">
+          <div class="section-header">
+            <span class="section-number">13</span>
+            <h2 class="section-title" id="ko-s13-title">개인정보 보호책임자</h2>
+          </div>
+          <div class="section-body">
+            <p>개인정보 처리에 관한 업무를 총괄하고, 개인정보 처리와 관련한 이용자의 불만 처리 및 피해 구제 등을 위하여 아래와 같이 개인정보 보호책임자를 지정하고 있습니다.</p>
+            <div class="contact-card">
+              <div class="contact-row">
+                <span class="contact-key">성명</span>
+                <span class="contact-val">전동우</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-key">소속</span>
+                <span class="contact-val">Aromory Studio</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-key">이메일</span>
+                <span class="contact-val"><a href="mailto:aromorystudio@gmail.com">aromorystudio@gmail.com</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-key">응답 기간</span>
+                <span class="contact-val">7영업일 이내</span>
+              </div>
+            </div>
+            <p style="margin-top:16px;">이용자는 개인정보 침해로 인한 구제를 받기 위하여 개인정보분쟁조정위원회, 한국인터넷진흥원 개인정보침해신고센터 등에도 분쟁 해결이나 상담 등을 신청할 수 있습니다.</p>
+          </div>
+        </section>
+
+      </div><!-- end #content-ko -->
+
+
+      <!-- ==========================
+           ENGLISH CONTENT
+      ========================== -->
+      <div id="content-en" class="lang-content">
+
+        <!-- Metadata card -->
+        <div class="meta-card" role="region" aria-label="Policy information">
+          <div class="meta-item">
+            <span class="meta-label">Effective Date</span>
+            <span class="meta-value">February 24, 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Application</span>
+            <span class="meta-value">Aromory</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Developer</span>
+            <span class="meta-value">Aromory Studio</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Contact</span>
+            <span class="meta-value"><a href="mailto:aromorystudio@gmail.com">aromorystudio@gmail.com</a></span>
+          </div>
+        </div>
+
+        <!-- Section 1 -->
+        <section class="policy-section" aria-labelledby="en-s1-title">
+          <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title" id="en-s1-title">Overview</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory is a personal fragrance diary app. Designed with an offline-first approach, most of the data you create stays on your device — no internet connection required for core functionality.</p>
+            <p>This Privacy Policy explains what personal information Aromory collects, how it is used, how long it is retained, and what rights you have as a user.</p>
+            <div class="highlight-box">
+              <strong>Core principle:</strong> Aromory collects the minimum information necessary to deliver the service. You can manage your fragrance collection, log wear history, and write diary entries without creating an account. Linking a Google or Apple account adds optional backup and subscription management capabilities.
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="policy-section" aria-labelledby="en-s2-title">
+          <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title" id="en-s2-title">Information We Collect</h2>
+          </div>
+          <div class="section-body">
+
+            <p class="subsection-title">Required Information</p>
+            <p>None. All core features are available without an account.</p>
+
+            <p class="subsection-title">Optional Information (when using sign-in and specific features)</p>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data Item</th>
+                    <th>When Collected</th>
+                    <th>Where Stored</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Email address, display name</td>
+                    <td>When signing in via Google or Apple</td>
+                    <td>Firebase Authentication (cloud)</td>
+                  </tr>
+                  <tr>
+                    <td>Fragrance collection<br><small style="font-weight:400;color:var(--text-tertiary)">(name, brand, concentration, color, note family, season, notes, memo)</small></td>
+                    <td>Entered directly by you</td>
+                    <td>On-device (Hive local database)</td>
+                  </tr>
+                  <tr>
+                    <td>Wear logs<br><small style="font-weight:400;color:var(--text-tertiary)">(date, mood, occasion, longevity, rating, comments)</small></td>
+                    <td>Entered directly by you</td>
+                    <td>On-device (Hive local database)</td>
+                  </tr>
+                  <tr>
+                    <td>Location (GPS coordinates)</td>
+                    <td>During automatic weather lookup</td>
+                    <td><strong>Memory only — never stored</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Weather data<br><small style="font-weight:400;color:var(--text-tertiary)">(temperature, humidity, wind speed, weather condition)</small></td>
+                    <td>Automatically, every 3 hours when in use</td>
+                    <td>On-device cache (maximum 3 hours)</td>
+                  </tr>
+                  <tr>
+                    <td>Device preferences<br><small style="font-weight:400;color:var(--text-tertiary)">(theme, language, notification time)</small></td>
+                    <td>When you change a setting</td>
+                    <td>On-device (Hive local database)</td>
+                  </tr>
+                  <tr>
+                    <td>Subscription status and device identifier</td>
+                    <td>On app launch and during purchase</td>
+                    <td>RevenueCat servers</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="subsection-title">Important Note on Location Data</p>
+            <div class="highlight-box">
+              GPS coordinates are used transiently in memory for the sole purpose of making a weather API call to OpenWeather. <strong>Your coordinates are NEVER written to your device storage or to any server.</strong> They are released from memory immediately upon receiving the API response. Only the processed weather output (temperature, humidity, etc.) is cached on-device for up to three hours.
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="policy-section" aria-labelledby="en-s3-title">
+          <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title" id="en-s3-title">How We Use Your Information</h2>
+          </div>
+          <div class="section-body">
+            <p>The information collected is used exclusively for the following purposes:</p>
+            <ul class="policy-list">
+              <li><strong>Fragrance collection management:</strong> Storing and organising the perfumes you own, entirely on your device.</li>
+              <li><strong>Wear logging and diary:</strong> Recording when you wore a fragrance and surfacing that history in a calendar view.</li>
+              <li><strong>Weather-based diary context:</strong> Automatically attaching the day's weather conditions to wear log entries.</li>
+              <li><strong>On-device recommendations:</strong> Analysing your wear patterns, weather, and seasons to surface relevant fragrances. This processing happens entirely on your device and is never sent to a server.</li>
+              <li><strong>Subscription management:</strong> Verifying your subscription status and unlocking premium features accordingly.</li>
+              <li><strong>Fragrance database search:</strong> Querying the Aromory search API to find perfume names and brands.</li>
+              <li><strong>Optional user authentication:</strong> Handling sign-in via Google or Apple when you choose to use that feature.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="policy-section" aria-labelledby="en-s4-title">
+          <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title" id="en-s4-title">Third-Party Data Sharing</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory does not sell, rent, or trade your personal information. We share the minimum necessary data with the following third parties solely to deliver the service:</p>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Recipient</th>
+                    <th>Data Shared</th>
+                    <th>Purpose</th>
+                    <th>Retention</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Google LLC<br><small style="font-weight:400;color:var(--text-tertiary)">(Firebase Auth)</small></td>
+                    <td>Email address, display name, OAuth tokens</td>
+                    <td>User authentication and account management</td>
+                    <td>Until account deletion</td>
+                  </tr>
+                  <tr>
+                    <td>RevenueCat, Inc.</td>
+                    <td>Firebase UID, device identifier, purchase receipts</td>
+                    <td>Subscription status management and premium feature access</td>
+                    <td>Per RevenueCat's Privacy Policy</td>
+                  </tr>
+                  <tr>
+                    <td>OpenWeather Ltd.</td>
+                    <td>GPS coordinates (transient, never stored)</td>
+                    <td>Fetching current weather data</td>
+                    <td>Discarded immediately by OpenWeather upon API response</td>
+                  </tr>
+                  <tr>
+                    <td>Aromory Search API<br><small style="font-weight:400;color:var(--text-tertiary)">(self-hosted server)</small></td>
+                    <td>Search query text (fragrance name/brand)</td>
+                    <td>Fragrance database search</td>
+                    <td>Not retained — discarded after query processing</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="policy-section" aria-labelledby="en-s5-title">
+          <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title" id="en-s5-title">Data Retention</h2>
+          </div>
+          <div class="section-body">
+            <ul class="policy-list">
+              <li><strong>On-device data (Hive local database):</strong> Retained on your device until you delete the app or delete your account.</li>
+              <li><strong>Firebase Authentication account:</strong> Deleted immediately upon account deletion.</li>
+              <li><strong>Weather cache:</strong> Retained for a maximum of three hours, then automatically refreshed (overwritten) with new data.</li>
+              <li><strong>GPS coordinates:</strong> Used transiently in memory only; released immediately when the weather API response is received. No separate deletion step is needed because they are never written to storage.</li>
+              <li><strong>RevenueCat data:</strong> Subject to RevenueCat's own privacy policy and data retention schedule.</li>
+              <li><strong>Aromory search API queries:</strong> Not retained on the server.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 6 -->
+        <section class="policy-section" aria-labelledby="en-s6-title">
+          <div class="section-header">
+            <span class="section-number">06</span>
+            <h2 class="section-title" id="en-s6-title">Data Deletion</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory provides straightforward mechanisms to delete your data:</p>
+            <ul class="policy-list">
+              <li><strong>Account deletion:</strong> Use Settings &gt; Delete Account within the app. This immediately deletes all on-device data and your Firebase Authentication account.</li>
+              <li><strong>App uninstall:</strong> Removing the app from your device causes the operating system to automatically erase all data stored in the Hive local database, including your fragrance collection, wear logs, and settings.</li>
+              <li><strong>Weather cache:</strong> Automatically overwritten after three hours. No manual action required.</li>
+              <li><strong>GPS coordinates:</strong> Never persisted; no deletion action is required or possible beyond the automatic memory release that occurs after each weather fetch.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 7 -->
+        <section class="policy-section" aria-labelledby="en-s7-title">
+          <div class="section-header">
+            <span class="section-number">07</span>
+            <h2 class="section-title" id="en-s7-title">Your Rights</h2>
+          </div>
+          <div class="section-body">
+            <p>You have the following rights regarding your personal data. These rights apply regardless of your location and are available to all users.</p>
+            <div class="table-wrapper">
+              <table class="rights-table">
+                <thead>
+                  <tr>
+                    <th>Right</th>
+                    <th>How to Exercise</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Right to access</td>
+                    <td>Settings &gt; Export Data — downloads your complete data as a JSON file</td>
+                  </tr>
+                  <tr>
+                    <td>Right to erasure (right to be forgotten)</td>
+                    <td>Settings &gt; Delete Account — immediately deletes all on-device data and your Firebase account</td>
+                  </tr>
+                  <tr>
+                    <td>Right to restrict processing</td>
+                    <td>Settings &gt; Turn off usage data sharing (RevenueCat anonymisation option)</td>
+                  </tr>
+                  <tr>
+                    <td>Right to withdraw location consent</td>
+                    <td>Device Settings &gt; Aromory &gt; Location &gt; Never (manual weather picker replaces auto-detection)</td>
+                  </tr>
+                  <tr>
+                    <td>Right to withdraw notification consent</td>
+                    <td>Settings &gt; Notifications Off, or Device Settings &gt; Notifications &gt; Aromory &gt; Disable</td>
+                  </tr>
+                  <tr>
+                    <td>Right to cancel subscription and request refund</td>
+                    <td>Settings &gt; Manage Subscription (handled via RevenueCat Customer Center)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>If you are unable to exercise any of the above rights through the app, please contact us at <a href="mailto:aromorystudio@gmail.com">aromorystudio@gmail.com</a>. We will respond within seven business days.</p>
+          </div>
+        </section>
+
+        <!-- Section 8 -->
+        <section class="policy-section" aria-labelledby="en-s8-title">
+          <div class="section-header">
+            <span class="section-number">08</span>
+            <h2 class="section-title" id="en-s8-title">Security Measures</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory implements the following technical and organisational measures to protect your data:</p>
+            <ul class="policy-list">
+              <li><strong>Encryption in transit:</strong> All network communication with our servers uses HTTPS (TLS 1.2 or higher).</li>
+              <li><strong>Encryption at rest:</strong> On-device data stored in the Hive local database is protected by iOS Data Protection APIs and Android File-Based Encryption at the operating system level.</li>
+              <li><strong>No password storage:</strong> Aromory does not collect or store passwords. Authentication is handled exclusively via Google OAuth and Apple Sign In.</li>
+              <li><strong>No location persistence:</strong> GPS coordinates are used only in transient memory for weather lookups and are never written to device storage or transmitted to Aromory servers.</li>
+              <li><strong>Principle of least privilege:</strong> The app requests only the device permissions necessary for its stated functionality.</li>
+              <li><strong>Firebase security:</strong> Firebase Authentication is built on Google's security infrastructure, and authentication tokens are managed securely in accordance with Google's security standards.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Section 9 -->
+        <section class="policy-section" aria-labelledby="en-s9-title">
+          <div class="section-header">
+            <span class="section-number">09</span>
+            <h2 class="section-title" id="en-s9-title">Children's Privacy</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory is not directed at children under the age of 16. We do not knowingly collect personal information from children under 16. In jurisdictions where a higher age threshold applies (e.g., 18 in some regions), we comply with the applicable local requirement.</p>
+            <p>If we become aware that personal information has been collected from a child under the applicable minimum age, we will take immediate steps to delete that information. If you believe we may have inadvertently collected information from a child, please contact us immediately at <a href="mailto:aromorystudio@gmail.com">aromorystudio@gmail.com</a>.</p>
+          </div>
+        </section>
+
+        <!-- Section 10 -->
+        <section class="policy-section" aria-labelledby="en-s10-title">
+          <div class="section-header">
+            <span class="section-number">10</span>
+            <h2 class="section-title" id="en-s10-title">International Data Transfers</h2>
+          </div>
+          <div class="section-body">
+            <p>To provide the service, Aromory transfers certain data to third-party processors located outside your country of residence. The transfers are detailed below:</p>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Recipient</th>
+                    <th>Country</th>
+                    <th>Data Transferred</th>
+                    <th>Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Google LLC<br><small style="font-weight:400;color:var(--text-tertiary)">(Firebase)</small></td>
+                    <td>United States</td>
+                    <td>Email address, Firebase UID, authentication tokens</td>
+                    <td>User authentication</td>
+                  </tr>
+                  <tr>
+                    <td>RevenueCat, Inc.</td>
+                    <td>United States</td>
+                    <td>Firebase UID, device identifier, purchase receipts</td>
+                    <td>Subscription management</td>
+                  </tr>
+                  <tr>
+                    <td>OpenWeather Ltd.</td>
+                    <td>United Kingdom</td>
+                    <td>GPS coordinates (transient, never stored)</td>
+                    <td>Weather data retrieval</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Each recipient processes data in accordance with the privacy laws applicable to their jurisdiction and their own published privacy policies. Google LLC and RevenueCat, Inc. participate in frameworks designed to provide adequate protection for international data transfers.</p>
+          </div>
+        </section>
+
+        <!-- Section 11 -->
+        <section class="policy-section" aria-labelledby="en-s11-title">
+          <div class="section-header">
+            <span class="section-number">11</span>
+            <h2 class="section-title" id="en-s11-title">Cookies and Tracking Technologies</h2>
+          </div>
+          <div class="section-body">
+            <p>Aromory is a native mobile application for iOS and Android.</p>
+            <ul class="policy-list">
+              <li>We do not use web cookies.</li>
+              <li>We do not integrate advertising network SDKs.</li>
+              <li>We do not include third-party behavioural tracking libraries.</li>
+              <li>No app analytics tools are currently integrated into Aromory.</li>
+            </ul>
+            <div class="highlight-box">
+              RevenueCat uses an anonymous device identifier to track subscription status. This identifier is used solely for the purpose of verifying purchases and subscription validity, and is never used for advertising or behavioural profiling.
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 12 -->
+        <section class="policy-section" aria-labelledby="en-s12-title">
+          <div class="section-header">
+            <span class="section-number">12</span>
+            <h2 class="section-title" id="en-s12-title">Changes to This Policy</h2>
+          </div>
+          <div class="section-body">
+            <p>This Privacy Policy may be updated from time to time to reflect changes in our practices, applicable law, or the services we offer. When we make changes:</p>
+            <ul class="policy-list">
+              <li>The updated policy will be published on this page with a revised effective date at the top.</li>
+              <li>For material changes, we will provide advance notice through an in-app notification or by email where we hold your contact information.</li>
+              <li>Non-material changes take effect seven days after publication.</li>
+              <li>Material changes take effect thirty days after advance notice is provided.</li>
+            </ul>
+            <p>Your continued use of Aromory after the effective date of any changes constitutes acceptance of the revised policy.</p>
+          </div>
+        </section>
+
+        <!-- Section 13 -->
+        <section class="policy-section" aria-labelledby="en-s13-title">
+          <div class="section-header">
+            <span class="section-number">13</span>
+            <h2 class="section-title" id="en-s13-title">Contact Us</h2>
+          </div>
+          <div class="section-body">
+            <p>If you have any questions, concerns, or requests regarding this Privacy Policy or how Aromory handles your personal data, please contact our Privacy Officer:</p>
+            <div class="contact-card">
+              <div class="contact-row">
+                <span class="contact-key">Name</span>
+                <span class="contact-val">Dongwoo Jeon</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-key">Company</span>
+                <span class="contact-val">Aromory Studio</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-key">Email</span>
+                <span class="contact-val"><a href="mailto:aromorystudio@gmail.com">aromorystudio@gmail.com</a></span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-key">Response</span>
+                <span class="contact-val">Within 7 business days</span>
+              </div>
+            </div>
+            <p style="margin-top:16px;">If you are located in the European Economic Area, you also have the right to lodge a complaint with your local data protection authority.</p>
+          </div>
+        </section>
+
+      </div><!-- end #content-en -->
+
+    </div><!-- end .page-wrapper -->
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-text">
+        &copy; 2026 <span class="footer-accent">Aromory Studio</span>.
+        <span id="footer-ko-text"> 모든 권리 보유.</span>
+        <span id="footer-en-text" style="display:none"> All rights reserved.</span>
+      </p>
+      <p class="footer-text" style="margin-top:6px;">
+        <a href="mailto:aromorystudio@gmail.com" style="color:var(--accent-dim);text-decoration:none;border-bottom:1px solid var(--divider);">aromorystudio@gmail.com</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-top button -->
+  <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()" aria-label="페이지 맨 위로 / Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ============================================================
+       JAVASCRIPT — Language toggle + auto-detect + scroll-to-top
+  ============================================================ -->
+  <script>
+    // ----------------------------------------------------------------
+    // Language state
+    // ----------------------------------------------------------------
+    var currentLang = 'ko';
+
+    function setLang(lang) {
+      currentLang = lang;
+
+      // Update content visibility
+      var koContent  = document.getElementById('content-ko');
+      var enContent  = document.getElementById('content-en');
+      var koHero     = document.getElementById('hero-ko');
+      var enHero     = document.getElementById('hero-en');
+      var koFooter   = document.getElementById('footer-ko-text');
+      var enFooter   = document.getElementById('footer-en-text');
+
+      if (lang === 'ko') {
+        koContent.classList.add('active');
+        enContent.classList.remove('active');
+        koHero.classList.add('active');
+        enHero.classList.remove('active');
+        koFooter.style.display = '';
+        enFooter.style.display = 'none';
+        document.documentElement.lang = 'ko';
+        document.title = 'Aromory — 개인정보처리방침';
+      } else {
+        enContent.classList.add('active');
+        koContent.classList.remove('active');
+        enHero.classList.add('active');
+        koHero.classList.remove('active');
+        enFooter.style.display = '';
+        koFooter.style.display = 'none';
+        document.documentElement.lang = 'en';
+        document.title = 'Aromory — Privacy Policy';
+      }
+
+      // Update button states
+      var btnKo = document.getElementById('btn-ko');
+      var btnEn = document.getElementById('btn-en');
+      if (lang === 'ko') {
+        btnKo.classList.add('active');
+        btnEn.classList.remove('active');
+        btnKo.setAttribute('aria-pressed', 'true');
+        btnEn.setAttribute('aria-pressed', 'false');
+      } else {
+        btnEn.classList.add('active');
+        btnKo.classList.remove('active');
+        btnEn.setAttribute('aria-pressed', 'true');
+        btnKo.setAttribute('aria-pressed', 'false');
+      }
+
+      // Scroll back to top on language switch
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ----------------------------------------------------------------
+    // Auto-detect browser language on first load
+    // ----------------------------------------------------------------
+    (function () {
+      var browserLang = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
+      var defaultLang = browserLang.startsWith('ko') ? 'ko' : 'en';
+      setLang(defaultLang);
+    })();
+
+    // ----------------------------------------------------------------
+    // Scroll-to-top button visibility
+    // ----------------------------------------------------------------
+    var scrollBtn = document.getElementById('scrollTopBtn');
+
+    window.addEventListener('scroll', function () {
+      if (window.pageYOffset > 300) {
+        scrollBtn.classList.add('visible');
+      } else {
+        scrollBtn.classList.remove('visible');
+      }
+    }, { passive: true });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
